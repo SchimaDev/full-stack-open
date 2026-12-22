@@ -11,12 +11,18 @@ const Content = (props) => {
   const rows = []
   for (let index = 0; index < props.parts.length; index++) {
     rows.push(
-      <p key={index}>
-        {props.parts[index]} {props.exercises[index]}
-      </p>
+      <Part key={index} name={props.parts[index]} exercises={props.exercises[index]}/>
     )}
   return (
-    rows
+    <div>
+      {rows}
+    </div>
+  )
+}
+
+const Part = (props) => {
+  return (
+    <p> {props.name} {props.exercises}</p>
   )
 }
 
