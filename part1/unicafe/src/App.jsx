@@ -8,14 +8,26 @@ const Button = ({onClick, text}) => (
   </>
 )
 
-const Statistics = ({good,neutral,bad}) => (
+const Statistics = ({good,neutral,bad}) => {
+  const all = good + neutral + bad
+  let average = 0
+  let positive = 0
+  if (!all == 0) {
+    average = (good - bad)/all
+    positive = (good/all) * 100
+  }
+  return (
   <>
-  <h1>Statistics</h1>
-  <p>good {good}</p>
-  <p>neutral {neutral}</p>
-  <p>bad {bad}</p>
+    <h1>Statistics</h1>
+    <p>good {good}</p>
+    <p>neutral {neutral}</p>
+    <p>bad {bad}</p>
+    <p>all {all}</p>
+    <p>average {average}</p>
+    <p>positive {positive}%</p>
   </>
-)
+  )
+}
 
 const App = () => {
   // save clicks of each button to its own state
