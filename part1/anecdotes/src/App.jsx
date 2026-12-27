@@ -8,6 +8,12 @@ const Button = ({onClick, text}) => (
   </>
 )
 
+const Anecdote = ({text, votes}) => (
+  <>
+    <p>{text}</p>
+      <p>has {votes} vote(s)</p>
+  </>
+)
 
 const App = () => {
   const anecdotes = [
@@ -22,6 +28,7 @@ const App = () => {
   ]
   
   const [selected, setSelected] = useState(0)
+  const [mostVoted, setMostVoted] = useState(0)
   const [votes, setVotes] = useState(Array(anecdotes.length).fill(0))
   const getRandomIntExclusive = (min, max) => {
     const minCeiled = Math.ceil(min);
@@ -42,12 +49,27 @@ const App = () => {
     setVotes(copy)
   }
 
+  const getMostVoted = () => {
+    let mostVotedNew = 0;
+    for (let index = 0; index < votes.length; index++) {
+      if (votes[index] > votes[mostVoted]) mostVotedNew = index
+    }
+    if (votes[mostVotedNew] > votes[mostVoted])
+      setMostVoted(mostVotedNew)
+  }
+
+  getMostVoted()
+  
+
   return (
     <div>
-      <p>{anecdotes[selected]}</p>
-      <p>has {votes[selected]} vote(s)</p>
+      <h1>Anecdote of the day</h1>
+      <Anecdote text={anecdotes[selected]} votes={votes[selected]} />
       <Button onClick={() => handleClickVote()} text='vote' />
       <Button onClick={() => handleClickAnecdote()} text='next anecdote' />
+      <h1>Anecdote with the most votes</h1>
+      <Anecdote text={anecdotes[mostVoted]} votes={votes[mostVoted]} />
+
     </div>
   )
 }
